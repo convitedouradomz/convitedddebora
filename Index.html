@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>20 Anos | Débora Mucavel</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&family=Cinzel:wght@400;500;600&family=Montserrat:wght@300;400;500&family=Great+Vibes&family=Parisienne&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: #0a0a0a;
+        color: #ffffff;
+        overflow-x: hidden;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      /* SCROLL 1 - CAPA/HERO - TELA INICIAL */
+      #tela-inicial {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 1000;
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.85)),
+          url("Capa.jpg");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: opacity 1s ease;
+        padding: 20px;
+      }
+
+      #tela-inicial.oculta {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .balao-principal {
+        width: 280px;
+        height: 320px;
+        margin-bottom: 30px;
+        filter: drop-shadow(0 20px 35px rgba(212, 175, 55, 0.6));
+        animation: flutuarSuave 8s ease-in-out infinite;
+      }
+
+      .balao-principal img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      @keyframes flutuarSuave {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(2deg);
+        }
+      }
+
+      .texto-capa {
+        text-align: center;
+        z-index: 3;
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+      }
+
+      .titulo-capa {
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        color: #f4e4a6;
+        margin-bottom: 15px;
+        font-weight: 300;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+
+      .nome-capa {
+        font-family: "Dancing Script", cursive;
+        font-size: 4rem;
+        color: #ffffff;
+        font-weight: 600;
+        text-shadow: 0 5px 15px rgba(0, 0, 0, 0.8);
+        margin-bottom: 40px;
+        line-height: 1.2;
+        padding: 0 20px;
+      }
+
+      .botao-abrir {
+        background: linear-gradient(135deg, #d4af37 0%, #f4e4a6 100%);
+        color: #0a0a0a;
+        border: none;
+        padding: 18px 50px;
+        border-radius: 50px;
+        font-family: "Cinzel", serif;
+        font-size: 1.4rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        letter-spacing: 2px;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        margin-top: 20px;
+        min-width: 250px;
+        text-align: center;
+      }
+
+      .botao-abrir:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 20px 50px rgba(212, 175, 55, 0.7);
+      }
+
+      .botao-abrir:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+        transition: 0.5s;
+      }
+
+      .botao-abrir:hover:before {
+        left: 100%;
+      }
+
+      .brilho-capa {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at 50% 50%,
+          transparent 30%,
+          rgba(212, 175, 55, 0.15) 70%
+        );
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      /* CONTEÚDO PRINCIPAL - APÓS ABRIR */
+      #conteudo-principal {
+        display: none;
+        opacity: 0;
+        transition: opacity 1s ease;
+      }
+
+      #conteudo-principal.visivel {
+        display: block;
+        opacity: 1;
+      }
+
+      .secao {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 20px;
+        position: relative;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .secao.visivel {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* SCROLL 2 - SAUDAÇÃO COM FOTO */
+      #saudacao {
+        background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        text-align: center;
+        padding-top: 80px;
+      }
+
+      .container-saudacao {
+        max-width: 900px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .titulo-saudacao {
+        font-family: "Parisienne", cursive;
+        font-size: 3.5rem;
+        color: #d4af37;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
+        position: relative;
+        display: inline-block;
+      }
+
+      .titulo-saudacao:after {
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 180px;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      }
+
+      .foto-circular {
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 8px solid #d4af37;
+        box-shadow: 0 20px 40px rgba(212, 175, 55, 0.4),
+          inset 0 0 20px rgba(244, 228, 166, 0.3);
+        position: relative;
+        margin: 30px 0;
+      }
+
+      .foto-circular img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s ease;
+      }
+
+      .foto-circular:hover img {
+        transform: scale(1.05);
+      }
+
+      .moldura-dourada {
+        position: absolute;
+        top: -15px;
+        left: -15px;
+        right: -15px;
+        bottom: -15px;
+        border-radius: 50%;
+        border: 3px solid rgba(244, 228, 166, 0.4);
+        pointer-events: none;
+        animation: girar 20s linear infinite;
+      }
+
+      @keyframes girar {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .texto-maquina {
+        font-family: "Playfair Display", serif;
+        font-size: 1.7rem;
+        line-height: 1.9;
+        color: #f5f5f5;
+        margin-top: 30px;
+        max-width: 750px;
+        text-align: center;
+        min-height: 180px;
+        position: relative;
+      }
+
+      .cursor {
+        display: inline-block;
+        width: 3px;
+        background-color: #d4af37;
+        margin-left: 5px;
+        animation: piscar 1s infinite;
+        height: 1.7rem;
+        vertical-align: middle;
+      }
+
+      @keyframes piscar {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      /* SCROLL 3 - FOTOS PÊNDULO (3 FOTOS) */
+      #fotos-pendulo {
+        background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+        padding-top: 80px;
+      }
+
+      .titulo-album {
+        font-family: "Great Vibes", cursive;
+        font-size: 3.5rem;
+        color: #f4e4a6;
+        text-align: center;
+        margin-bottom: 60px;
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+      }
+
+      .pendulo-container {
+        position: relative;
+        width: 100%;
+        height: 500px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 30px 0;
+      }
+
+      .foto-pendulo {
+        position: absolute;
+        width: 200px;
+        height: 280px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        transition: transform 0.8s ease;
+        cursor: pointer;
+        z-index: 2;
+        border: 3px solid #d4af37;
+      }
+
+      .foto-pendulo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* POSICIONAMENTO DAS 3 FOTOS CENTRALIZADAS */
+      .foto-pendulo:nth-child(1) {
+        left: 20%;
+        top: 100px;
+        transform: rotate(-8deg);
+        animation: balancar1 8s ease-in-out infinite;
+      }
+
+      .foto-pendulo:nth-child(2) {
+        left: 50%;
+        transform: translateX(-50%);
+        top: 80px;
+        transform: translateX(-50%) rotate(0deg);
+        animation: balancar2 7s ease-in-out infinite;
+        z-index: 3; /* Fica por cima */
+      }
+
+      .foto-pendulo:nth-child(3) {
+        right: 20%;
+        top: 120px;
+        transform: rotate(8deg);
+        animation: balancar3 9s ease-in-out infinite;
+      }
+
+      @keyframes balancar1 {
+        0%,
+        100% {
+          transform: rotate(-8deg) translateY(0);
+        }
+        50% {
+          transform: rotate(-6deg) translateY(-20px);
+        }
+      }
+
+      @keyframes balancar2 {
+        0%,
+        100% {
+          transform: translateX(-50%) rotate(0deg) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) rotate(2deg) translateY(-25px);
+        }
+      }
+
+      @keyframes balancar3 {
+        0%,
+        100% {
+          transform: rotate(8deg) translateY(0);
+        }
+        50% {
+          transform: rotate(6deg) translateY(-20px);
+        }
+      }
+
+      .convite-texto {
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        color: #f4e4a6;
+        text-align: center;
+        margin-top: 60px;
+        padding: 35px;
+        background: linear-gradient(
+          135deg,
+          rgba(26, 26, 26, 0.9) 0%,
+          rgba(10, 10, 10, 0.9) 100%
+        );
+        border-radius: 20px;
+        border: 2px solid #d4af37;
+        max-width: 700px;
+        position: relative;
+        z-index: 3;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      }
+
+      .convite-texto span {
+        color: #d4af37;
+        font-weight: 700;
+        font-family: "Dancing Script", cursive;
+        font-size: 2.8rem;
+      }
+
+      /* SCROLL 4 - CALENDÁRIO E DATA */
+      #calendario {
+        background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        padding: 80px 20px;
+      }
+
+      .calendario-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 50px;
+        max-width: 850px;
+      }
+
+      .calendario-elegante {
+        width: 260px;
+        height: 300px;
+        background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6),
+          inset 0 0 30px rgba(212, 175, 55, 0.2);
+        border: 2px solid #d4af37;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cabecalho-calendario {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .mes-calendario {
+        font-family: "Cinzel", serif;
+        font-size: 1.8rem;
+        color: #f4e4a6;
+        font-weight: 600;
+        letter-spacing: 3px;
+      }
+
+      .ano-calendario {
+        font-family: "Montserrat", sans-serif;
+        font-size: 1rem;
+        color: #aaaaaa;
+        margin-top: 5px;
+      }
+
+      .dias-calendario {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .dia-semana,
+      .dia-numero {
+        text-align: center;
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.9rem;
+        padding: 8px;
+      }
+
+      .dia-semana {
+        color: #d4af37;
+        font-weight: 600;
+      }
+
+      .dia-numero {
+        color: #cccccc;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        transition: all 0.3s ease;
+      }
+
+      .dia-destaque {
+        background: linear-gradient(135deg, #d4af37 0%, #f4e4a6 100%);
+        color: #0a0a0a !important;
+        font-weight: 700;
+        transform: scale(1.2);
+        box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);
+      }
+
+      .data-elegante {
+        text-align: center;
+        margin-top: 30px;
+      }
+
+      .data-texto {
+        font-family: "Playfair Display", serif;
+        font-size: 2.8rem;
+        color: #f4e4a6;
+        font-weight: 600;
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+      }
+
+      .hora-texto {
+        font-family: "Cinzel", serif;
+        font-size: 1.8rem;
+        color: #ffffff;
+        font-weight: 500;
+        letter-spacing: 3px;
+      }
+
+      .contador-container {
+        margin-top: 40px;
+        text-align: center;
+      }
+
+      .titulo-contador {
+        font-family: "Cinzel", serif;
+        font-size: 2rem;
+        color: #f4e4a6;
+        margin-bottom: 30px;
+        font-weight: 600;
+        letter-spacing: 3px;
+      }
+
+      .contador {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 25px;
+        margin-top: 30px;
+      }
+
+      .item-contador {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 120px;
+      }
+
+      .numero-espelhado {
+        font-family: "Cinzel", serif;
+        font-size: 4rem;
+        font-weight: 800;
+        color: #d4af37;
+        line-height: 1;
+        text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5),
+          0 2px 0 rgba(244, 228, 166, 0.3);
+        position: relative;
+        background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6),
+          inset 0 0 30px rgba(212, 175, 55, 0.2),
+          0 0 0 1px rgba(212, 175, 55, 0.3);
+        border: 2px solid #d4af37;
+        min-width: 110px;
+      }
+
+      .reflexo {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        height: 40%;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        border-radius: 15px 15px 0 0;
+        pointer-events: none;
+      }
+
+      .rotulo-contador {
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.1rem;
+        color: #f4e4a6;
+        margin-top: 15px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+
+      .texto-hoje {
+        font-family: "Playfair Display", serif;
+        font-size: 3rem;
+        color: #d4af37;
+        font-weight: 600;
+        text-align: center;
+        margin-top: 40px;
+        display: none;
+        padding: 30px;
+        background: linear-gradient(
+          135deg,
+          rgba(26, 26, 26, 0.95) 0%,
+          rgba(10, 10, 10, 0.95) 100%
+        );
+        border-radius: 20px;
+        border: 2px solid #d4af37;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      }
+
+      /* SCROLL 5 - LOCAL & DRESS CODE */
+      #local {
+        background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+        padding: 80px 20px;
+      }
+
+      .container-local {
+        max-width: 850px;
+        width: 100%;
+        padding: 40px;
+      }
+
+      .titulo-local,
+      .titulo-dresscode {
+        font-family: "Cinzel", serif;
+        font-size: 2.5rem;
+        color: #f4e4a6;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 50px;
+        letter-spacing: 3px;
+        position: relative;
+        padding-bottom: 20px;
+      }
+
+      .titulo-local:after,
+      .titulo-dresscode:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150px;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      }
+
+      .info-local {
+        background: linear-gradient(
+          135deg,
+          rgba(26, 26, 26, 0.95) 0%,
+          rgba(42, 42, 42, 0.95) 100%
+        );
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 60px;
+        border: 2px solid #d4af37;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6),
+          inset 0 0 30px rgba(212, 175, 55, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .info-local:before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, #d4af37, #f4e4a6, #d4af37, #f4e4a6);
+        border-radius: 22px;
+        z-index: -1;
+        animation: bordaBrilhante 4s linear infinite;
+        background-size: 400% 400%;
+      }
+
+      @keyframes bordaBrilhante {
+        0% {
+          background-position: 0% 50%;
+          opacity: 0.7;
+        }
+        50% {
+          background-position: 100% 50%;
+          opacity: 1;
+        }
+        100% {
+          background-position: 0% 50%;
+          opacity: 0.7;
+        }
+      }
+
+      .nome-local {
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        color: #ffffff;
+        margin-bottom: 25px;
+        text-align: center;
+        font-weight: 600;
+      }
+
+      .endereco-local {
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.3rem;
+        color: #f4e4a6;
+        text-align: center;
+        margin-bottom: 40px;
+        line-height: 1.6;
+      }
+
+      .botao-mapa {
+        display: inline-block;
+        background: linear-gradient(135deg, #d4af37 0%, #f4e4a6 100%);
+        color: #0a0a0a;
+        text-decoration: none;
+        padding: 18px 45px;
+        border-radius: 50px;
+        font-family: "Cinzel", serif;
+        font-weight: 600;
+        font-size: 1.3rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        border: none;
+        cursor: pointer;
+        margin: 0 auto;
+        display: block;
+        width: fit-content;
+        letter-spacing: 2px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .botao-mapa:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 50px rgba(212, 175, 55, 0.7);
+      }
+
+      .container-dresscode {
+        margin-top: 70px;
+        text-align: center;
+      }
+
+      .icones-dresscode {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 40px;
+        margin: 40px 0;
+      }
+
+      .icone-dresscode {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+      }
+
+      .icone-circulo {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 2.8rem;
+        color: #d4af37;
+        margin-bottom: 20px;
+        border: 3px solid #d4af37;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        transition: all 0.4s ease;
+      }
+
+      .icone-dresscode:hover .icone-circulo {
+        transform: scale(1.1);
+        box-shadow: 0 20px 45px rgba(212, 175, 55, 0.5);
+      }
+
+      .texto-dresscode {
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.5rem;
+        color: #ffffff;
+        margin-top: 30px;
+        font-weight: 500;
+      }
+
+      .cores-dresscode {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+      }
+
+      .item-cor {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        color: white;
+        font-size: 1rem;
+        font-family: "Cinzel", serif;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .item-cor:hover {
+        transform: scale(1.1);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      }
+
+      .item-cor:before {
+        content: "";
+        position: absolute;
+        top: -15px;
+        left: -15px;
+        right: -15px;
+        bottom: -15px;
+        background: inherit;
+        filter: blur(20px);
+        opacity: 0.6;
+        z-index: -1;
+      }
+
+      .cor-rosa {
+        background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+      }
+
+      .cor-preto {
+        background: linear-gradient(135deg, #000000 0%, #333333 100%);
+      }
+
+      .cor-branco {
+        background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+        color: #000000 !important;
+      }
+
+      .cor-creme {
+        background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+        color: #000000 !important;
+      }
+
+      .cor-bordo {
+        background: linear-gradient(135deg, #800020 0%, #a52a2a 100%);
+      }
+
+      .nome-cor {
+        font-size: 0.9rem;
+        margin-top: 5px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        font-weight: 600;
+      }
+
+      /* SCROLL 6 - RSVP */
+      #rsvp {
+        background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        padding: 100px 20px 120px;
+      }
+
+      .container-rsvp {
+        text-align: center;
+        max-width: 800px;
+        padding: 50px;
+      }
+
+      .titulo-rsvp {
+        font-family: "Cinzel", serif;
+        font-size: 2.8rem;
+        color: #f4e4a6;
+        font-weight: 600;
+        margin-bottom: 50px;
+        letter-spacing: 3px;
+        position: relative;
+        padding-bottom: 20px;
+      }
+
+      .titulo-rsvp:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 180px;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #25d366, transparent);
+      }
+
+      .texto-rsvp {
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.5rem;
+        color: #ffffff;
+        margin-bottom: 50px;
+        line-height: 1.8;
+      }
+
+      .frase-espera {
+        font-family: "Great Vibes", cursive;
+        font-size: 3.2rem;
+        color: #d4af37;
+        margin: 40px 0;
+        text-align: center;
+        font-style: italic;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .botao-whatsapp {
+        display: inline-block;
+        background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+        color: white;
+        text-decoration: none;
+        padding: 22px 55px;
+        border-radius: 50px;
+        font-family: "Cinzel", serif;
+        font-weight: 600;
+        font-size: 1.5rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 20px 50px rgba(37, 211, 102, 0.5);
+        border: none;
+        cursor: pointer;
+        margin-top: 30px;
+        letter-spacing: 2px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .botao-whatsapp:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 25px 60px rgba(37, 211, 102, 0.7);
+      }
+
+      .botao-whatsapp i {
+        margin-right: 15px;
+        font-size: 1.8rem;
+      }
+
+      /* SCROLL 7 - DESPEDIDA */
+      #despedida {
+        background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 100px 20px;
+      }
+
+      .container-despedida {
+        text-align: center;
+        max-width: 900px;
+      }
+
+      .frase-presenca {
+        font-family: "Dancing Script", cursive;
+        font-size: 2.8rem;
+        color: #f4e4a6;
+        margin-bottom: 50px;
+        text-align: center;
+        font-style: italic;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+        line-height: 1.5;
+        padding: 0 20px;
+      }
+
+      /* REMOVIDAS AS IMAGENS DAS TAÇAS E BEIJO - APENAS EMOJIS */
+      .emoji-beijo {
+        font-size: 8rem;
+        margin: 40px 0;
+        display: block;
+        animation: pulsarBeijo 2s ease-in-out infinite;
+        filter: drop-shadow(0 10px 20px rgba(255, 20, 147, 0.5));
+      }
+
+      @keyframes pulsarBeijo {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.9;
+        }
+      }
+
+      .foto-final {
+        width: 300px;
+        height: 400px;
+        border-radius: 20px;
+        overflow: hidden;
+        margin: 50px auto 60px;
+        border: 6px solid #d4af37;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+        position: relative;
+      }
+
+      .foto-final img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1.2s ease;
+      }
+
+      .foto-final:hover img {
+        transform: scale(1.08);
+      }
+
+      .mensagem-despedida {
+        font-family: "Parisienne", cursive;
+        font-size: 4.5rem;
+        color: #f4e4a6;
+        margin: 60px 0;
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.6);
+        letter-spacing: 2px;
+        position: relative;
+      }
+
+      /* RODAPÉ FIXO NO FINAL */
+      #rodape-fixo {
+        background: #ffffff;
+        padding: 60px 20px 40px;
+        text-align: center;
+        border-top: 5px solid #d4af37;
+        position: relative;
+        z-index: 100;
+        display: none;
+      }
+
+      .container-rodape {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .logo-rodape {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto 30px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 5px solid #d4af37;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .logo-rodape img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .info-rodape {
+        background: #f8f8f8;
+        border-radius: 20px;
+        padding: 40px;
+        margin: 30px auto;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        border: 3px solid #d4af37;
+        max-width: 700px;
+      }
+
+      .texto-rodape {
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.3rem;
+        color: #333333;
+        margin-bottom: 25px;
+        line-height: 1.8;
+      }
+
+      .instagram-rodape {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 25px;
+        padding: 18px 35px;
+        background: linear-gradient(135deg, #e1306c 0%, #833ab4 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 50px;
+        font-family: "Cinzel", serif;
+        font-weight: 600;
+        font-size: 1.3rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 15px 35px rgba(225, 48, 108, 0.4);
+      }
+
+      .instagram-rodape:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 45px rgba(225, 48, 108, 0.6);
+      }
+
+      .instagram-rodape i {
+        font-size: 1.6rem;
+      }
+
+      .credito-rodape {
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.1rem;
+        color: #666666;
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 2px solid #dddddd;
+      }
+
+      /* CONTROLES DE MÚSICA */
+      .controles-musica {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1001;
+      }
+
+      .botao-musica {
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #d4af37 0%, #f4e4a6 100%);
+        color: #0a0a0a;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.7rem;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        transition: all 0.3s ease;
+      }
+
+      .botao-musica:hover {
+        transform: scale(1.1);
+        box-shadow: 0 20px 45px rgba(212, 175, 55, 0.6);
+      }
+
+      /* RESPONSIVIDADE */
+      @media (max-width: 768px) {
+        .balao-principal {
+          width: 220px;
+          height: 250px;
+        }
+
+        .nome-capa {
+          font-size: 3.2rem;
+        }
+
+        .titulo-capa {
+          font-size: 1.8rem;
+        }
+
+        .botao-abrir {
+          padding: 16px 40px;
+          font-size: 1.2rem;
+          min-width: 220px;
+        }
+
+        .titulo-saudacao {
+          font-size: 2.8rem;
+        }
+
+        .foto-circular {
+          width: 200px;
+          height: 200px;
+        }
+
+        .texto-maquina {
+          font-size: 1.4rem;
+        }
+
+        .titulo-album {
+          font-size: 2.8rem;
+        }
+
+        .foto-pendulo {
+          width: 160px;
+          height: 220px;
+        }
+
+        .pendulo-container {
+          height: 400px;
+        }
+
+        .foto-pendulo:nth-child(1) {
+          left: 15%;
+          top: 80px;
+        }
+
+        .foto-pendulo:nth-child(2) {
+          left: 50%;
+          top: 60px;
+        }
+
+        .foto-pendulo:nth-child(3) {
+          right: 15%;
+          top: 100px;
+        }
+
+        .convite-texto {
+          font-size: 1.8rem;
+          padding: 25px;
+        }
+
+        .convite-texto span {
+          font-size: 2.2rem;
+        }
+
+        .data-texto {
+          font-size: 2.2rem;
+        }
+
+        .numero-espelhado {
+          font-size: 3.2rem;
+          min-width: 90px;
+          padding: 15px;
+        }
+
+        .item-contador {
+          min-width: 90px;
+        }
+
+        .titulo-local,
+        .titulo-dresscode,
+        .titulo-rsvp {
+          font-size: 2.2rem;
+        }
+
+        .info-local {
+          padding: 30px;
+        }
+
+        .cores-dresscode {
+          gap: 25px;
+        }
+
+        .item-cor {
+          width: 70px;
+          height: 70px;
+        }
+
+        .emoji-beijo {
+          font-size: 6rem;
+        }
+
+        .mensagem-despedida {
+          font-size: 3.5rem;
+        }
+
+        .foto-final {
+          width: 250px;
+          height: 330px;
+        }
+
+        .frase-presenca {
+          font-size: 2.2rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .balao-principal {
+          width: 180px;
+          height: 200px;
+        }
+
+        .nome-capa {
+          font-size: 2.5rem;
+        }
+
+        .botao-abrir {
+          padding: 14px 35px;
+          font-size: 1.1rem;
+          min-width: 200px;
+        }
+
+        .titulo-saudacao {
+          font-size: 2.3rem;
+        }
+
+        .foto-circular {
+          width: 170px;
+          height: 170px;
+        }
+
+        .foto-pendulo {
+          width: 130px;
+          height: 180px;
+        }
+
+        .pendulo-container {
+          height: 350px;
+        }
+
+        .foto-pendulo:nth-child(1) {
+          left: 10%;
+          top: 70px;
+        }
+
+        .foto-pendulo:nth-child(2) {
+          left: 50%;
+          top: 50px;
+        }
+
+        .foto-pendulo:nth-child(3) {
+          right: 10%;
+          top: 90px;
+        }
+
+        .data-texto {
+          font-size: 1.8rem;
+        }
+
+        .contador {
+          gap: 20px;
+        }
+
+        .numero-espelhado {
+          font-size: 2.8rem;
+          min-width: 80px;
+          padding: 12px;
+        }
+
+        .botao-whatsapp,
+        .botao-mapa {
+          padding: 18px 40px;
+          font-size: 1.3rem;
+        }
+
+        .icones-dresscode {
+          gap: 30px;
+        }
+
+        .icone-circulo {
+          width: 80px;
+          height: 80px;
+          font-size: 2.2rem;
+        }
+
+        .item-cor {
+          width: 65px;
+          height: 65px;
+          font-size: 0.9rem;
+        }
+
+        .emoji-beijo {
+          font-size: 5rem;
+        }
+
+        .mensagem-despedida {
+          font-size: 3rem;
+        }
+
+        .foto-final {
+          width: 220px;
+          height: 290px;
+        }
+
+        .frase-presenca {
+          font-size: 1.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TELA INICIAL COM BALÃO -->
+    <div id="tela-inicial">
+      <div class="brilho-capa"></div>
+      <div class="balao-principal">
+        <img src="balao.png" alt="Balão de Aniversário" />
+      </div>
+
+      <div class="texto-capa">
+        <div class="titulo-capa">Os 20 Anos</div>
+        <div class="nome-capa">Débora Mucavel</div>
+      </div>
+
+      <button class="botao-abrir" id="botaoAbrir">
+        <i class="fas fa-gift"></i> Abrir Convite
+      </button>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div id="conteudo-principal">
+      <!-- SCROLL 2 - SAUDAÇÃO COM FOTO -->
+      <section id="saudacao" class="secao">
+        <div class="container-saudacao">
+          <h1 class="titulo-saudacao">Olá Amigos</h1>
+
+          <div class="foto-circular">
+            <img src="Foto1.jpg" alt="Débora Mucavel" />
+            <div class="moldura-dourada"></div>
+          </div>
+
+          <div class="texto-maquina" id="textoMaquina">
+            <!-- Texto será inserido via JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SCROLL 3 - FOTOS PÊNDULO (3 FOTOS) -->
+      <section id="fotos-pendulo" class="secao">
+        <h2 class="titulo-album">Memórias Especiais</h2>
+
+        <div class="pendulo-container">
+          <div class="foto-pendulo">
+            <img src="Foto2.jpg" alt="Débora Mucavel" />
+          </div>
+          <div class="foto-pendulo">
+            <img src="Foto3.jpg" alt="Débora Mucavel" />
+          </div>
+          <div class="foto-pendulo">
+            <img src="Foto4.jpg" alt="Débora Mucavel" />
+          </div>
+        </div>
+
+        <div class="convite-texto">
+          <span>Débora Mucavel</span><br />
+          tem a honra de o convidar<br />
+          para a celebração dos seus 20 anos
+        </div>
+      </section>
+
+      <!-- SCROLL 4 - CALENDÁRIO E DATA -->
+      <section id="calendario" class="secao">
+        <div class="calendario-container">
+          <div class="calendario-elegante">
+            <div class="cabecalho-calendario">
+              <div class="mes-calendario">AGOSTO</div>
+              <div class="ano-calendario">2026</div>
+            </div>
+
+            <div class="dias-calendario">
+              <div class="dia-semana">Dom</div>
+              <div class="dia-semana">Seg</div>
+              <div class="dia-semana">Ter</div>
+              <div class="dia-semana">Qua</div>
+              <div class="dia-semana">Qui</div>
+              <div class="dia-semana">Sex</div>
+              <div class="dia-semana">Sáb</div>
+
+              <div class="dia-numero">30</div>
+              <div class="dia-numero">31</div>
+              <div class="dia-numero">1</div>
+              <div class="dia-numero">2</div>
+              <div class="dia-numero">3</div>
+              <div class="dia-numero">4</div>
+              <div class="dia-numero">5</div>
+
+              <div class="dia-numero">6</div>
+              <div class="dia-numero">7</div>
+              <div class="dia-numero">8</div>
+              <div class="dia-numero">9</div>
+              <div class="dia-numero">10</div>
+              <div class="dia-numero">11</div>
+              <div class="dia-numero">12</div>
+
+              <div class="dia-numero">13</div>
+              <div class="dia-numero">14</div>
+              <div class="dia-numero">15</div>
+              <div class="dia-numero">16</div>
+              <div class="dia-numero">17</div>
+              <div class="dia-numero">18</div>
+              <div class="dia-numero">19</div>
+
+              <div class="dia-numero">20</div>
+              <div class="dia-numero">21</div>
+              <div class="dia-numero dia-destaque">22</div>
+              <div class="dia-numero">23</div>
+              <div class="dia-numero">24</div>
+              <div class="dia-numero">25</div>
+              <div class="dia-numero">26</div>
+            </div>
+          </div>
+
+          <div class="data-elegante">
+            <div class="data-texto">Sábado, 22 de Agosto</div>
+            <div class="hora-texto">14 Horas</div>
+          </div>
+
+          <div class="contador-container">
+            <div class="titulo-contador">Faltam</div>
+            <div class="contador" id="contador">
+              <div class="item-contador">
+                <div class="numero-espelhado" id="dias">000</div>
+                <div class="reflexo"></div>
+                <div class="rotulo-contador">Dias</div>
+              </div>
+              <div class="item-contador">
+                <div class="numero-espelhado" id="horas">00</div>
+                <div class="reflexo"></div>
+                <div class="rotulo-contador">Horas</div>
+              </div>
+              <div class="item-contador">
+                <div class="numero-espelhado" id="minutos">00</div>
+                <div class="reflexo"></div>
+                <div class="rotulo-contador">Minutos</div>
+              </div>
+              <div class="item-contador">
+                <div class="numero-espelhado" id="segundos">00</div>
+                <div class="reflexo"></div>
+                <div class="rotulo-contador">Segundos</div>
+              </div>
+            </div>
+            <div class="texto-hoje" id="textoHoje">É hoje o grande dia!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCROLL 5 - LOCAL & DRESS CODE -->
+      <section id="local" class="secao">
+        <div class="container-local">
+          <h2 class="titulo-local">Local do Evento</h2>
+
+          <div class="info-local">
+            <h3 class="nome-local">Salão de Eventos Elegance</h3>
+            <p class="endereco-local">
+              Av. das Acácias, 1234<br />
+              Bairro Jardim das Flores<br />
+              Maputo, Moçambique
+            </p>
+            <a
+              href="https://maps.app.goo.gl/ZucGPx7bBKg9RwUVA"
+              target="_blank"
+              class="botao-mapa"
+            >
+              <i class="fas fa-map-marker-alt"></i> Ver no Mapa
+            </a>
+          </div>
+
+          <div class="container-dresscode">
+            <h2 class="titulo-dresscode">Dress Code</h2>
+
+            <div class="icones-dresscode">
+              <div class="icone-dresscode">
+                <div class="icone-circulo">
+                  <i class="fas fa-female"></i>
+                </div>
+                <span>Elegante</span>
+              </div>
+              <div class="icone-dresscode">
+                <div class="icone-circulo">
+                  <i class="fas fa-male"></i>
+                </div>
+                <span>Casual</span>
+              </div>
+              <div class="icone-dresscode">
+                <div class="icone-circulo">
+                  <i class="fas fa-tshirt"></i>
+                </div>
+                <span>Confortável</span>
+              </div>
+            </div>
+
+            <p class="texto-dresscode">Roupas casuais nas cores:</p>
+
+            <div class="cores-dresscode">
+              <div class="item-cor cor-rosa">
+                <div class="nome-cor">Rosa</div>
+              </div>
+              <div class="item-cor cor-preto">
+                <div class="nome-cor">Preto</div>
+              </div>
+              <div class="item-cor cor-branco">
+                <div class="nome-cor">Branco</div>
+              </div>
+              <div class="item-cor cor-creme">
+                <div class="nome-cor">Creme</div>
+              </div>
+              <div class="item-cor cor-bordo">
+                <div class="nome-cor">Bordô</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCROLL 6 - RSVP -->
+      <section id="rsvp" class="secao">
+        <div class="container-rsvp">
+          <h2 class="titulo-rsvp">Confirme a sua presença</h2>
+          <p class="texto-rsvp">
+            Para que possamos preparar tudo com todo o carinho,<br />
+            confirme a sua presença até 10 de Agosto de 2026.
+          </p>
+
+          <div class="frase-espera">Espero por ti!</div>
+
+          <a
+            href="https://wa.me/258840000000?text=Olá! Confirmo a minha presença na celebração dos 20 anos da Débora Mucavel no dia 22 de Agosto de 2026."
+            target="_blank"
+            class="botao-whatsapp"
+          >
+            <i class="fab fa-whatsapp"></i> Confirmar via WhatsApp
+          </a>
+
+          <p
+            class="texto-rsvp"
+            style="margin-top: 40px; font-size: 1.1rem; color: #aaaaaa"
+          >
+            * Substitua o número de telefone no código pelo número correto para
+            receber as confirmações
+          </p>
+        </div>
+      </section>
+
+      <!-- SCROLL 7 - DESPEDIDA -->
+      <section id="despedida" class="secao">
+        <div class="container-despedida">
+          <div class="frase-presenca">
+            A tua presença será especial para mim
+          </div>
+
+          <!-- EMOJI DE BEIJO GRANDE -->
+          <div class="emoji-beijo">💋</div>
+
+          <div class="foto-final">
+            <img src="Foto6.jpg" alt="Débora Mucavel" />
+          </div>
+
+          <div class="mensagem-despedida">Até Breve!</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RODAPÉ FIXO NO FINAL -->
+    <div id="rodape-fixo">
+      <div class="container-rodape">
+        <div class="logo-rodape">
+          <img src="logoCD.jpg" alt="Convites Dourados" />
+        </div>
+
+        <div class="info-rodape">
+          <p class="texto-rodape">
+            Convite digital criado com carinho e elegância<br />
+            para tornar o seu evento ainda mais especial.
+          </p>
+
+          <a
+            href="https://www.instagram.com/convitedouradomz?igsh=ejI1OHlndzRhbmd1"
+            target="_blank"
+            class="instagram-rodape"
+          >
+            <i class="fab fa-instagram"></i> @convitedouradomz
+          </a>
+        </div>
+
+        <div class="credito-rodape">
+          © 2026 Convites Dourados MZ. Todos os direitos reservados.
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTROLES DE MÚSICA -->
+    <div class="controles-musica">
+      <button class="botao-musica" id="botaoMusica">
+        <i class="fas fa-play" id="iconeMusica"></i>
+      </button>
+    </div>
+
+    <!-- ÁUDIO -->
+    <audio id="musicaFundo" loop>
+      <source src="Sabrina Carpenter - Espresso.mp3" type="audio/mpeg" />
+      Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <script>
+      // Configurações iniciais
+      const botaoAbrir = document.getElementById("botaoAbrir");
+      const telaInicial = document.getElementById("tela-inicial");
+      const conteudoPrincipal = document.getElementById("conteudo-principal");
+      const botaoMusica = document.getElementById("botaoMusica");
+      const iconeMusica = document.getElementById("iconeMusica");
+      const musicaFundo = document.getElementById("musicaFundo");
+      const secoes = document.querySelectorAll(".secao");
+      const textoHoje = document.getElementById("textoHoje");
+      const contadorElemento = document.getElementById("contador");
+      const textoMaquina = document.getElementById("textoMaquina");
+      const rodapeFixo = document.getElementById("rodape-fixo");
+
+      const dataEvento = new Date("August 22, 2026 14:00:00").getTime();
+      let musicaTocando = false;
+      let conviteAberto = false;
+
+      // Texto para efeito de máquina de escrever
+      const textoSaudacao = `Celebrando duas décadas de luz, alegria e conquistas extraordinárias, uma jornada marcada por sorrisos sinceros e momentos inesquecíveis.
+
+É com imensa felicidade que partilho esta etapa da minha vida, rodeada das pessoas que mais amo e que tornam cada dia especial.`;
+
+      // Inicialização
+      document.addEventListener("DOMContentLoaded", function () {
+        // Configurar áudio
+        musicaFundo.volume = 0.6;
+
+        // Esconder rodapé inicialmente
+        rodapeFixo.style.display = "none";
+
+        // Configurar evento de clique no botão "Abrir Convite"
+        botaoAbrir.addEventListener("click", abrirConvite);
+
+        // Configurar controle de música
+        botaoMusica.addEventListener("click", alternarMusica);
+
+        // Iniciar contador regressivo
+        atualizarContador();
+        setInterval(atualizarContador, 1000);
+
+        // Configurar observador de interseção para animações
+        configurarObservador();
+
+        // Iniciar efeito de máquina de escrever
+        iniciarMaquinaEscrever();
+      });
+
+      // Função para abrir o convite
+      function abrirConvite() {
+        if (!conviteAberto) {
+          conviteAberto = true;
+
+          // Esconder tela inicial
+          telaInicial.classList.add("oculta");
+
+          // Iniciar música IMEDIATAMENTE após o clique
+          musicaFundo
+            .play()
+            .then(() => {
+              musicaTocando = true;
+              iconeMusica.classList.remove("fa-play");
+              iconeMusica.classList.add("fa-pause");
+            })
+            .catch((e) => {
+              console.log("Autoplay bloqueado, aguardando interação");
+              // Tentar novamente quando o usuário interagir
+              document.addEventListener("click", function tentarMusica() {
+                if (!musicaTocando) {
+                  musicaFundo.play().then(() => {
+                    musicaTocando = true;
+                    iconeMusica.classList.remove("fa-play");
+                    iconeMusica.classList.add("fa-pause");
+                  });
+                }
+                document.removeEventListener("click", tentarMusica);
+              });
+            });
+
+          setTimeout(() => {
+            conteudoPrincipal.classList.add("visivel");
+
+            // Mostrar primeira seção
+            secoes[0].classList.add("visivel");
+
+            // Permitir scroll após abrir
+            document.body.style.overflow = "auto";
+
+            // Mostrar rodapé quando chegar ao final do scroll
+            window.addEventListener("scroll", mostrarRodapeAoFinal);
+          }, 500);
+        }
+      }
+
+      // Função para mostrar rodapé quando chegar ao final
+      function mostrarRodapeAoFinal() {
+        const scrollPosition = window.scrollY + window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight;
+
+        // Quando o usuário chegar perto do final (85% da página)
+        if (scrollPosition >= documentHeight * 0.85) {
+          rodapeFixo.style.display = "block";
+          window.removeEventListener("scroll", mostrarRodapeAoFinal);
+        }
+      }
+
+      // Função para alternar música
+      function alternarMusica() {
+        if (musicaTocando) {
+          musicaFundo.pause();
+          iconeMusica.classList.remove("fa-pause");
+          iconeMusica.classList.add("fa-play");
+        } else {
+          musicaFundo.play();
+          iconeMusica.classList.remove("fa-play");
+          iconeMusica.classList.add("fa-pause");
+        }
+        musicaTocando = !musicaTocando;
+      }
+
+      // Efeito de máquina de escrever
+      function iniciarMaquinaEscrever() {
+        let i = 0;
+        const velocidade = 30;
+
+        function digitar() {
+          if (i < textoSaudacao.length) {
+            // Adicionar caractere atual
+            textoMaquina.innerHTML =
+              textoSaudacao.substring(0, i + 1) +
+              '<span class="cursor"></span>';
+            i++;
+            setTimeout(digitar, velocidade);
+          } else {
+            // Manter cursor piscando no final
+            textoMaquina.innerHTML =
+              textoSaudacao + '<span class="cursor"></span>';
+          }
+        }
+
+        // Iniciar quando a seção ficar visível
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && i === 0) {
+                digitar();
+              }
+            });
+          },
+          { threshold: 0.5 }
+        );
+
+        observer.observe(textoMaquina.parentElement);
+      }
+
+      // Função para atualizar contador regressivo
+      function atualizarContador() {
+        const agora = new Date().getTime();
+        const diferenca = dataEvento - agora;
+
+        if (diferenca < 0) {
+          if (diferenca > -86400000) {
+            contadorElemento.style.display = "none";
+            textoHoje.style.display = "block";
+          } else {
+            document.getElementById("dias").textContent = "00";
+            document.getElementById("horas").textContent = "00";
+            document.getElementById("minutos").textContent = "00";
+            document.getElementById("segundos").textContent = "00";
+            contadorElemento.style.display = "flex";
+            textoHoje.style.display = "none";
+          }
+          return;
+        }
+
+        const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+        const horas = Math.floor(
+          (diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutos = Math.floor(
+          (diferenca % (1000 * 60 * 60)) / (1000 * 60)
+        );
+        const segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+        document.getElementById("dias").textContent = dias
+          .toString()
+          .padStart(3, "0");
+        document.getElementById("horas").textContent = horas
+          .toString()
+          .padStart(2, "0");
+        document.getElementById("minutos").textContent = minutos
+          .toString()
+          .padStart(2, "0");
+        document.getElementById("segundos").textContent = segundos
+          .toString()
+          .padStart(2, "0");
+
+        if (dias === 0 && horas < 24) {
+          contadorElemento.style.display = "none";
+          textoHoje.style.display = "block";
+        } else {
+          contadorElemento.style.display = "flex";
+          textoHoje.style.display = "none";
+        }
+      }
+
+      // Configurar observador de interseção para animações
+      function configurarObservador() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visivel");
+              }
+            });
+          },
+          { threshold: 0.2 }
+        );
+
+        secoes.forEach((secao) => {
+          observer.observe(secao);
+        });
+      }
+    </script>
+  </body>
+</html>
